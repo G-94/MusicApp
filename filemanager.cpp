@@ -1,4 +1,4 @@
-#include "FileManager.h"
+#include "filemanager.h"
 
 User_Data::FileManager::FileManager(const QString &save_path, QObject *parent) :
     QObject(parent), save_path_(save_path), manager_(new QNetworkAccessManager(this))
