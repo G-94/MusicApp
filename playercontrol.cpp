@@ -24,6 +24,12 @@ bool PlayerControl::setRadio(const Radio::RadioItem &radio)
     return player_->setRadioStream(radio);
 }
 
+// -------------------------
+//
+//      player wrapper
+//
+// -------------------------
+
 bool PlayerControl::play()
 {
     this->data_manager_->addSongToHistory(getCurrentSong());
@@ -72,6 +78,12 @@ void PlayerControl::previousSong()
     }
 }
 
+// -------------------------
+//
+//   collections changers
+//
+// -------------------------
+
 void PlayerControl::likeSong()
 {
     this->data_manager_->addLikedSong(getCurrentSong());
@@ -83,6 +95,22 @@ void PlayerControl::downloadSong()
     this->data_manager_->addDownloadedSong(getCurrentSong());
     this->data_manager_->saveLikedDownloadedSongs();
 }
+
+void PlayerControl::removeSongFromLiked()
+{
+    this->data_manager_->removeSongFromLiked(getCurrentSong());
+}
+
+void PlayerControl::removeSongFromDownloaded()
+{
+    this->data_manager_->removeSongFromDownloaded(getCurrentSong());
+}
+
+// -------------------------
+//
+//          getters
+//
+// -------------------------
 
 Song::SongItem PlayerControl::getCurrentSong() const
 {

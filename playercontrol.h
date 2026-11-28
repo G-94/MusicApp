@@ -15,7 +15,7 @@
 #include <QObject>
 #include <QString>
 #include <QVector>
-#include <optional>
+#include <QTimer>
 
 #include "songitem.h"
 #include "radioitem.h"
