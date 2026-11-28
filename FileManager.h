@@ -2,7 +2,8 @@
 
 -------------------------------------------------------------------------
 
-
+    FileManager class is used to
+        download and save file to dir
 
 -------------------------------------------------------------------------
 
@@ -13,8 +14,12 @@
 
 #include <QObject>
 #include <QString>
+#include <QFile>
+#include <QSaveFile>
+#include <QDir>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
+#include <QNetworkReply>
 
 namespace User_Data {
 
