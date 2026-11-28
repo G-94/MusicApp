@@ -15,9 +15,11 @@
 #include <QObject>
 #include <QString>
 #include <QVector>
+#include <optional>
 
 #include "songitem.h"
 #include "radioitem.h"
+#include "filemanager.h"
 #include "userdatamanager.h"
 #include "player.h"
 
@@ -25,19 +27,22 @@ class PlayerControl final : public QObject
 {
     Q_OBJECT
 public:
-    PlayerControl(User_Data::UserDataManager* manager_, QObject* parent = nullptr);
+    explicit PlayerControl(MusicPlayer::Player* player, User_Data::UserDataManager* data_manager,
+        User_Data::FileManager* file_manager, QObject* parent = nullptr);
 
 private:
 
     MusicPlayer::Player* player_;
-    User_Data::UserDataManager* manager_;
+    User_Data::UserDataManager* data_manager_;
+    User_Data::FileManager* file_manager_;
 
     std::shared_ptr<QVector<Song::SongItem>> current_tracklist_;
-    int current_song_id_ = -1;
+    int current_song_idx_ = -1;
 
 public:
 
-    Song::SongItem getCurrentSong() const;
+    bool setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist);
+    bool setRadio(const Radio::RadioItem& radio);
 
 public:
 
@@ -57,12 +62,12 @@ public:
 
 public:
 
-    void setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist);
-    void setRadio(const Radio::RadioItem& radio);
+    Song::SongItem getCurrentSong() const;
 
 signals:
 
     void trackChanged();
+    void tracklistChanged();
     void positionChanged(qint64 position);
     void stateChanged(bool playing);
     void trackFinished();

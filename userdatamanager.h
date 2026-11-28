@@ -70,7 +70,7 @@ public:
     // async load radios
     void loadRadiosOnline(std::shared_ptr<Api::MusicApi> api);
 
-private:
+public:
 
     //getters
     const QVector<Song::SongItem>& getFamiliarTracklist() const noexcept;
@@ -124,9 +124,10 @@ private:
     }
 
     template <typename Container>
-    bool removeById(Container& container, const QString& id) {
+    bool removeById(Container& container, const typename Container::value_type& item) {
+        const QString& id = item.getId();
         auto it = std::find_if(container.begin(), container.end(),
-                [id] (const Song::SongItem& s) {
+                [id] (const auto& s) {
                     return s.getId() == id;
         });
 
