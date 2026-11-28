@@ -26,8 +26,15 @@ bool PlayerControl::setRadio(const Radio::RadioItem &radio)
 
 bool PlayerControl::play()
 {
-    (*this->current_tracklist_)[this->current_song_idx_].incrPlayedCounter();
     this->data_manager_->addSongToHistory(getCurrentSong());
+    this->data_manager_->addFamiliarSong(getCurrentSong());
+
+    QString song_id = getCurrentSong().getId();
+
+    this->data_manager_->incrementFamiliarSongCounter(song_id);
+    this->data_manager_->incrementDownloadedSongCounter(song_id);
+    this->data_manager_->incrementLikedSongCounter(song_id);
+
     return player_->play();
 }
 

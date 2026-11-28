@@ -435,55 +435,125 @@ const QVector<Genre::GenreItem> &User_Data::UserDataManager::getGenresList() con
 
 // -------------------------
 //
+// played counter increments
+//
+// -------------------------
+
+void User_Data::UserDataManager::incrementFamiliarSongCounter(const QString &id)
+{
+    auto it = getItemById(this->familiar_tracklist_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementLikedSongCounter(const QString &id)
+{
+    auto it = getItemById(this->liked_tracklist_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementDownloadedSongCounter(const QString &id)
+{
+    auto it = getItemById(this->downloaded_tracklist_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementFamiliarArtistCounter(const QString &id)
+{
+    auto it = getItemById(this->familiar_artists_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementFamiliarAlbumCounter(const QString &id)
+{
+    auto it = getItemById(this->familiar_albums_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementFamiliarCollectionCounter(const QString &id)
+{
+    auto it = getItemById(this->familiar_collections_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementFamiliarRadioCounter(const QString &id)
+{
+    auto it = getItemById(this->familiar_radios_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+void User_Data::UserDataManager::incrementGenreCounter(const QString &id)
+{
+    auto it = getItemById(this->genres_list_, id);
+    if (it) {
+        it->incrPlayedCounter();
+    }
+}
+
+// -------------------------
+//
 //         adders
 //
 // -------------------------
 
 void User_Data::UserDataManager::addLikedSong(const Song::SongItem &song)
 {
-    if (checkInCollectionById(this->liked_tracklist_, song)) return;
+    if (checkInCollection(this->liked_tracklist_, song)) return;
     this->liked_tracklist_.append(song);
 }
 
 void User_Data::UserDataManager::addDownloadedSong(const Song::SongItem &song)
 {
-    if (checkInCollectionById(this->downloaded_tracklist_, song)) return;
+    if (checkInCollection(this->downloaded_tracklist_, song)) return;
     this->downloaded_tracklist_.append(song);
 }
 
 void User_Data::UserDataManager::addFamiliarSong(const Song::SongItem &song)
 {
-    if (checkInCollectionById(this->familiar_tracklist_, song)) return;
+    if (checkInCollection(this->familiar_tracklist_, song)) return;
     this->familiar_tracklist_.append(song);
 }
 
 void User_Data::UserDataManager::addFamiliarArtist(const Artists::ArtistItem &artist)
 {
-    if (checkInCollectionById(this->familiar_artists_, artist)) return;
+    if (checkInCollection(this->familiar_artists_, artist)) return;
     this->familiar_artists_.append(artist);
 }
 
 void User_Data::UserDataManager::addFamiliarAlbum(const Album::AlbumItem &album)
 {
-    if (checkInCollectionById(this->familiar_albums_, album)) return;
+    if (checkInCollection(this->familiar_albums_, album)) return;
     this->familiar_albums_.append(album);
 }
 
 void User_Data::UserDataManager::addFamiliarCollection(const Collection::CollectionItem &collection)
 {
-    if (checkInCollectionById(this->familiar_collections_, collection)) return;
+    if (checkInCollection(this->familiar_collections_, collection)) return;
     this->familiar_collections_.append(collection);
 }
 
 void User_Data::UserDataManager::addFamiliarRadio(const Radio::RadioItem &radio)
 {
-    if (checkInCollectionById(this->familiar_radios_, radio)) return;
+    if (checkInCollection(this->familiar_radios_, radio)) return;
     this->familiar_radios_.append(radio);
 }
 
 void User_Data::UserDataManager::addSongToHistory(const Song::SongItem &song)
 {
-    if (checkInCollectionById(this->history_tracklist_, song)) return;
+    if (checkInCollection(this->history_tracklist_, song)) return;
     this->history_tracklist_.append(song);
 }
 
@@ -495,10 +565,10 @@ void User_Data::UserDataManager::addSongToHistory(const Song::SongItem &song)
 
 bool User_Data::UserDataManager::removeSongFromLiked(const Song::SongItem &song)
 {
-    return removeById(this->liked_tracklist_, song.getId());
+    return removeItem(this->liked_tracklist_, song);
 }
 
 bool User_Data::UserDataManager::removeSongFromDownloaded(const Song::SongItem &song)
 {
-    return removeById(this->downloaded_tracklist_, song.getId());
+    return removeItem(this->downloaded_tracklist_, song);
 }

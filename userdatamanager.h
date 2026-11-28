@@ -88,6 +88,18 @@ public:
 
     const QVector<Genre::GenreItem>& getGenresList() const noexcept;
 
+public:
+
+    // played counters increments
+    void incrementFamiliarSongCounter(const QString& id);
+    void incrementLikedSongCounter(const QString& id);
+    void incrementDownloadedSongCounter(const QString& id);
+    void incrementFamiliarArtistCounter(const QString& id);
+    void incrementFamiliarAlbumCounter(const QString& id);
+    void incrementFamiliarCollectionCounter(const QString& id);
+    void incrementFamiliarRadioCounter(const QString& id);
+    void incrementGenreCounter(const QString& id);
+
 private:
 
     User_Data::UserDataLoader loader_;
@@ -115,7 +127,7 @@ private:
 private:
 
     template <typename Container>
-    bool checkInCollectionById(const Container& container, const typename Container::value_type& item) {
+    bool checkInCollection(const Container& container, const typename Container::value_type& item) {
         const QString& id = item.getId();
         return std::find_if(container.begin(), container.end(), [&id](const auto& it) {
                 return it.getId() == id;
@@ -124,7 +136,17 @@ private:
     }
 
     template <typename Container>
-    bool removeById(Container& container, const typename Container::value_type& item) {
+    typename Container::value_type* getItemById(Container& container, const QString& id) {
+        auto it = std::find_if(container.begin(), container.end(), [&id](const auto& it) {
+                   return it.getId() == id;
+        });
+
+        if (it != container.end()) return &(*it);
+        return nullptr;
+    }
+
+    template <typename Container>
+    bool removeItem(Container& container, const typename Container::value_type& item) {
         const QString& id = item.getId();
         auto it = std::find_if(container.begin(), container.end(),
                 [id] (const auto& s) {
