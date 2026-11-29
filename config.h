@@ -16,10 +16,10 @@ inline const QString ARTISTS_BASE = QStringLiteral("https://ru.hitmox.net/artist
 inline const QString COLLECTIONS_BASE = QStringLiteral("https://ru.hitmox.net/collections");
 
 inline const QString PAGE_BASE = QStringLiteral("/start/");
-inline const int PAGE_STEP = 48;
+inline constexpr int PAGE_STEP = 48;
 
 inline const QString RADIO_BASE = QStringLiteral("https://ru.hitmox.net/radio");
-inline const int MAX_RADIOS = 700;
+inline constexpr int MAX_RADIOS = 700;
 
 inline const QString EMPTY_PAGE_STR = QStringLiteral("---");
 
@@ -31,6 +31,13 @@ inline const QString INVALID_URL = QStringLiteral("InvalidUrl");
 inline const QString EMIT_ERROR = QStringLiteral("EmitError");
 inline const QString REPLY_ERROR = QStringLiteral("ReplyError");
 inline const QString PARSE_ERROR = QStringLiteral("ParseError");
+
+}
+
+namespace User_Data {
+
+inline constexpr int MAX_FAMILIAR_TRACKLIST_SIZE = 5000;
+inline constexpr int FAMILIAR_TRACKLIST_TRIM_COUNT = 100;
 
 }
 

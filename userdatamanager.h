@@ -122,7 +122,8 @@ private:
 
 private:
 
-    // TODO: make a cache rules for songs
+    // familair songs stores up to 5000
+    void shrinkFamilairToMaxSize();
 
 private:
 

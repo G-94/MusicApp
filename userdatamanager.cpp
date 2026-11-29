@@ -503,6 +503,13 @@ void User_Data::UserDataManager::incrementGenreCounter(const QString &id)
     }
 }
 
+void User_Data::UserDataManager::shrinkFamiliarToMaxSize()
+{
+    if (this->familiar_tracklist_.size() > User_Data::MAX_FAMILIAR_TRACKLIST_SIZE) {
+        this->familiar_tracklist_.remove(0, User_Data::FAMILIAR_TRACKLIST_TRIM_COUNT);
+    }
+}
+
 // -------------------------
 //
 //         adders
@@ -525,6 +532,7 @@ void User_Data::UserDataManager::addFamiliarSong(const Song::SongItem &song)
 {
     if (checkInCollection(this->familiar_tracklist_, song)) return;
     this->familiar_tracklist_.append(song);
+    shrinkFamiliarToMaxSize();
 }
 
 void User_Data::UserDataManager::addFamiliarArtist(const Artists::ArtistItem &artist)
