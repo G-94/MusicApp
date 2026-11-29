@@ -26,7 +26,7 @@ qt_add_executable(MusicApp
     paths.h
     player.h player.cpp
     networkbypass.h networkbypass.cpp
-    playercontrol.h playercontrol.cpp
+    playerservice.h playerservice.cpp
     userdatamanager.h userdatamanager.cpp
     genreitem.h genreitem.cpp
     filemanager.h filemanager.cpp

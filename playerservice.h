@@ -9,8 +9,8 @@
 */
 
 
-#ifndef PLAYERCONTROL_H
-#define PLAYERCONTROL_H
+#ifndef PLAYERSERVICE_H
+#define PLAYERSERVICE_H
 
 #include <QObject>
 #include <QString>
@@ -25,11 +25,11 @@
 
 namespace MusicPlayer {
 
-class PlayerControl final : public QObject
+class PlayerService final : public QObject
 {
     Q_OBJECT
 public:
-    explicit PlayerControl(MusicPlayer::Player* player, User_Data::UserDataManager* data_manager,
+    explicit PlayerService(MusicPlayer::Player* player, User_Data::UserDataManager* data_manager,
         User_Data::FileManager* file_manager, QObject* parent = nullptr);
 
 private:
@@ -94,4 +94,4 @@ signals:
 
 }
 
-#endif // PLAYERCONTROL_H
+#endif // PLAYERSERVICE_H

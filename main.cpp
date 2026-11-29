@@ -1,7 +1,7 @@
 #include <QApplication>
 
 #include "musicapi.h"
-#include "playercontrol.h"
+#include "playerservice.h"
 #include "userdatamanager.h"
 
 int main(int argc, char *argv[])
@@ -22,13 +22,13 @@ int main(int argc, char *argv[])
     User_Data::UserDataManager* manager = new User_Data::UserDataManager();
     User_Data::FileManager* file_manager = new User_Data::FileManager(dataPath);
     MusicPlayer::Player * player = new MusicPlayer::Player();
-    MusicPlayer::PlayerControl* p = new MusicPlayer::PlayerControl(player, manager, file_manager);
+    MusicPlayer::PlayerService* p = new MusicPlayer::PlayerService(player, manager, file_manager);
 
     QObject::connect(file_manager, &User_Data::FileManager::downloadError, [](QString msg) {
         qDebug() << msg;
     });
 
-    QObject::connect(p, &MusicPlayer::PlayerControl::tracklistChanged, [p]() {
+    QObject::connect(p, &MusicPlayer::PlayerService::tracklistChanged, [p]() {
         p->play();
     });
 
