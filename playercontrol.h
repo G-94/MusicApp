@@ -41,6 +41,8 @@ private:
     std::shared_ptr<QVector<Song::SongItem>> current_tracklist_;
     int current_song_idx_ = -1;
 
+    bool is_radio_stream_ = false;
+
 public:
 
     // set tracklist to player_, uses shared ptr to move
@@ -50,7 +52,9 @@ public:
 
 public:
 
-    bool play();
+    // player wrappers
+
+    void play();
     bool stop();
     bool pause();
     void setPosition(quint64 position);
@@ -66,11 +70,15 @@ public:
 
 public:
 
-    Song::SongItem getCurrentSong() const;
+    // getters
+
+    std::optional<Song::SongItem> getCurrentSong() const;
+    bool isRadioStream() const noexcept;
 
 private slots:
 
     void onSongFinished();
+    void onSongLoaded();
 
 signals:
 
@@ -78,6 +86,7 @@ signals:
     void tracklistChanged();
     void positionChanged(qint64 position);
     void stateChanged(bool playing);
+    void trackSetupSuccesfuly();
     void trackFinished();
     void error(const QString& msg);
 

@@ -1,7 +1,7 @@
 #include <QApplication>
 
 #include "musicapi.h"
-#include "player.h"
+#include "playercontrol.h"
 #include "userdatamanager.h"
 
 int main(int argc, char *argv[])
@@ -10,32 +10,34 @@ int main(int argc, char *argv[])
 
     Api::MusicApi m;
     User_Data::UserDataManager* manager = new User_Data::UserDataManager();
-    MusicPlayer::Player* p = new MusicPlayer::Player();
+    User_Data::FileManager* file_manager = new User_Data::FileManager("songs");
+    MusicPlayer::Player * player = new MusicPlayer::Player();
+    MusicPlayer::PlayerControl* p = new MusicPlayer::PlayerControl(player, manager, file_manager);
 
-    QObject::connect(p, &MusicPlayer::Player::songLoaded, [p]() {
+    QObject::connect(p, &MusicPlayer::PlayerControl::tracklistChanged, [p]() {
         p->play();
     });
 
-    m.getSongsArtistsAlbumsByQuery("Kanye", true);
+    m.getSongsArtistsAlbumsByQuery("snoop", true);
 
     QObject::connect(&m, &Api::MusicApi::songsByQueryLoaded, [p, manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
         for (auto& el : *res) {
             qDebug() << el.getAuthor() << el.getTitle() << el.getDuration() << el.getId() << el.getSourceUrl() << "\n";
         }
-        p->setSong(res->at(0));
+        p->setTracklist(res);
     });
 
-    // QObject::connect(&m, &Api::MusicApi::artistsListLoaded, [] (std::shared_ptr<QVector<Artists::ArtistItem>> res) {
-    //     for (auto& el : *res) {
-    //         qDebug() << el.getName() << el.getId() << "\n";
-    //     }
-    // });
+    QObject::connect(&m, &Api::MusicApi::artistsListLoaded, [] (std::shared_ptr<QVector<Artists::ArtistItem>> res) {
+        for (auto& el : *res) {
+            qDebug() << el.getName() << el.getId() << "\n";
+        }
+    });
 
-    // QObject::connect(&m, &Api::MusicApi::albumsListLoaded, [] (std::shared_ptr<QVector<Album::AlbumItem>> res) {
-    //     for (auto& el : *res) {
-    //         qDebug() << el.getTitle() << el.getYear() << el.getId() << "\n";
-    //     }
-    // });
+    QObject::connect(&m, &Api::MusicApi::albumsListLoaded, [] (std::shared_ptr<QVector<Album::AlbumItem>> res) {
+        for (auto& el : *res) {
+            qDebug() << el.getTitle() << el.getYear() << el.getId() << "\n";
+        }
+    });
 
     // m.getSongsByGenre("51");
 
