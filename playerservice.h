@@ -15,6 +15,7 @@
 #include <QObject>
 #include <QString>
 #include <QVector>
+#include <QRandomGenerator>
 #include <QTimer>
 
 #include "songitem.h"
@@ -48,7 +49,7 @@ private:
     // timer if errorOccured while song played
     QTimer* retry_timer_ = nullptr;
     int retry_attempts_ = 0;
-    Song::SongItem last_song_;
+    std::optional<Song::SongItem> last_song_;
     quint64 last_pos_;
 
 public:
@@ -82,6 +83,9 @@ public:
 
     std::optional<Song::SongItem> getCurrentSong() const;
     bool isRadioStream() const noexcept;
+
+    // used in streams
+    void setRandomCurrentSong();
 
 private slots:
 

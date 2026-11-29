@@ -121,4 +121,3 @@ Song::SongItem Song::SongItem::fromJson(const QJsonObject& obj)
 
     return item;
 }
-

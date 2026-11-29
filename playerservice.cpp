@@ -186,6 +186,16 @@ bool MusicPlayer::PlayerService::isRadioStream() const noexcept
     return is_radio_stream_;
 }
 
+void MusicPlayer::PlayerService::setRandomCurrentSong()
+{
+    int random_idx;
+    do {
+        random_idx = QRandomGenerator::global()->bounded(current_tracklist_->size());
+    } while (random_idx == current_song_idx_);
+    current_song_idx_ = random_idx;
+    emit trackChanged();
+}
+
 // -------------------------
 //
 //          slots
@@ -239,7 +249,7 @@ void MusicPlayer::PlayerService::onRetryTimerTimeout()
     }
     ++retry_attempts_;
 
-    if (not player_->setSong(last_song_)) {
+    if (not player_->setSong(*last_song_)) {
         emit error("Cannot connect again cant setSong to player");
         return;
     }
