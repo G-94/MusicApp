@@ -53,6 +53,7 @@ public:
     bool stop();
     bool pause();
 
+    quint64 getPosition() const;
     void setPosition(quint64 position);
     QMediaPlayer::PlaybackState state() const;
 
@@ -75,6 +76,7 @@ private:
 signals:
 
     void error(QString message);
+    void errorOccurred(QMediaPlayer::Error err, const QString& msg);
     void playbackStateChanged(QMediaPlayer::PlaybackState state);
     void positionChanged(qint64 position);
     void durationChanged(qint64 duration);

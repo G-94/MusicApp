@@ -4,6 +4,12 @@ MusicPlayer::PlayerService::PlayerService(MusicPlayer::Player *player,
     User_Data::UserDataManager *data_manager, User_Data::FileManager *file_manager, QObject *parent) :
     QObject(parent), player_(player), data_manager_(data_manager), file_manager_(file_manager)
 {
+    retry_timer_ = new QTimer(this);
+    retry_timer_->setSingleShot(true);
+    retry_timer_->setInterval(2000);
+
+    QObject::connect(retry_timer_, &QTimer::timeout, this, &PlayerService::onRetryTimerTimeout);
+    QObject::connect(player_, &MusicPlayer::Player::errorOccurred, this, &PlayerService::onErrorOccured);
     QObject::connect(player_, &MusicPlayer::Player::songFinished, this, &PlayerService::onSongFinished);
     QObject::connect(player_, &MusicPlayer::Player::positionChanged, this, &PlayerService::positionChanged);
     QObject::connect(player_, &MusicPlayer::Player::songLoaded, this, &PlayerService::onSongLoaded);
@@ -130,6 +136,7 @@ void MusicPlayer::PlayerService::downloadSong()
     if (song != std::nullopt) {
         this->data_manager_->addDownloadedSong(*song);
         this->data_manager_->saveLikedDownloadedSongs();
+
         QString song_title = song->getTitle() + " (" + song->getId() + ")" + ".mp3";
         this->file_manager_->download(song->getSourceUrl(), song_title);
     }
@@ -150,7 +157,9 @@ void MusicPlayer::PlayerService::removeSongFromDownloaded()
     if (song != std::nullopt) {
         this->data_manager_->removeSongFromDownloaded(*song);
         this->data_manager_->saveLikedDownloadedSongs();
-        //this->file_manager_->remove(song->getId());
+
+        QString song_title = song->getTitle() + " (" + song->getId() + ")" + ".mp3";
+        this->file_manager_->remove(song_title);
     }
 }
 
@@ -192,6 +201,43 @@ void MusicPlayer::PlayerService::onSongLoaded()
         emit error("Cannot play loaded song");
         return;
     }
+
+    retry_attempts_ = 0;
+
+    if (last_pos_ > 0) {
+        player_->setPosition(last_pos_);
+        last_pos_ = 0;
+    }
+
     emit trackSetupSuccesfuly();
     emit stateChanged(true);
+}
+
+void MusicPlayer::PlayerService::onErrorOccured(QMediaPlayer::Error err, const QString &msg)
+{
+    if (err == QMediaPlayer::NetworkError or err == QMediaPlayer::ResourceError) {
+        std::optional<Song::SongItem> song = getCurrentSong();
+        if (song != std::nullopt) {
+            last_song_ = *song;
+            last_pos_ = player_->getPosition();
+            if (!retry_timer_->isActive()) {
+                retry_timer_->start();
+            }
+        }
+    }
+}
+
+void MusicPlayer::PlayerService::onRetryTimerTimeout()
+{
+    if (retry_attempts_ >= 3) { // максимум 3 попытки
+        emit error("Cannot connect again");
+        return;
+    }
+    ++retry_attempts_;
+
+    if (not player_->setSong(last_song_)) {
+        emit error("Cannot connect again cant setSong to player");
+        return;
+    }
+
 }

@@ -43,6 +43,14 @@ private:
 
     bool is_radio_stream_ = false;
 
+private:
+
+    // timer if errorOccured while song played
+    QTimer* retry_timer_ = nullptr;
+    int retry_attempts_ = 0;
+    Song::SongItem last_song_;
+    quint64 last_pos_;
+
 public:
 
     // set tracklist to player_, uses shared ptr to move
@@ -79,6 +87,8 @@ private slots:
 
     void onSongFinished();
     void onSongLoaded();
+    void onErrorOccured(QMediaPlayer::Error err, const QString& msg);
+    void onRetryTimerTimeout();
 
 signals:
 

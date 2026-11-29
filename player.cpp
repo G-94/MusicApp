@@ -15,8 +15,8 @@ MusicPlayer::Player::Player(QObject* parent) :
     QObject::connect(player_, &QMediaPlayer::durationChanged, this, &Player::durationChanged);
 
     QObject::connect(player_, &QMediaPlayer::errorOccurred, this,
-                     [this](QMediaPlayer::Error, const QString &msg) {
-        emit error(msg);
+                     [this](QMediaPlayer::Error err, const QString &msg) {
+        emit errorOccurred(err, msg);
     });
 
     QObject::connect(player_, &QMediaPlayer::mediaStatusChanged, this, [this] (auto status) {
@@ -30,9 +30,7 @@ MusicPlayer::Player::Player(QObject* parent) :
         emit songLoaded();
     });
 
-    QObject::connect(bypass_, &Api::NetworkBypass::error, [this](QString msg) {
-        qDebug() << msg;
-    });
+    QObject::connect(bypass_, &Api::NetworkBypass::error, this, &Player::error);
 }
 
 MusicPlayer::Player::~Player()
@@ -138,6 +136,11 @@ bool MusicPlayer::Player::pause()
     if (stream_type_ == RADIO) return false;
     player_->pause();
     return true;
+}
+
+quint64 MusicPlayer::Player::getPosition() const
+{
+    return player_->position();
 }
 
 void MusicPlayer::Player::setPosition(quint64 position)
