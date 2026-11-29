@@ -29,7 +29,7 @@ class FileManager final : public QObject
 public:
     explicit FileManager(const QString& save_path, QObject* parent = nullptr);
 
-    void download(const QUrl& url);
+    void download(const QUrl& url, const QString& file_name);
     void remove(const QString& file_name);
 
 private:

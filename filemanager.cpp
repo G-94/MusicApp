@@ -4,15 +4,16 @@ User_Data::FileManager::FileManager(const QString &save_path, QObject *parent) :
     QObject(parent), save_path_(save_path), manager_(new QNetworkAccessManager(this))
 {}
 
-void User_Data::FileManager::download(const QUrl &url)
+void User_Data::FileManager::download(const QUrl &url, const QString& file_name)
 {
     QNetworkRequest request(url);
     QNetworkReply* reply = manager_->get(request);
 
-    QObject::connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+    QObject::connect(reply, &QNetworkReply::finished, this, [this, reply, file_name]() {
         reply->deleteLater();
 
-        QSaveFile file(save_path_);
+        const QString full_path = QDir(save_path_).filePath(file_name);
+        QSaveFile file(full_path);
         if (not file.open(QIODevice::WriteOnly)) {
             emit downloadError(file.errorString());
             return;

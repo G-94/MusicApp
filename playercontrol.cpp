@@ -1,6 +1,5 @@
 #include "playercontrol.h"
 
-
 MusicPlayer::PlayerControl::PlayerControl(MusicPlayer::Player *player,
     User_Data::UserDataManager *data_manager, User_Data::FileManager *file_manager, QObject *parent) :
     QObject(parent), player_(player), data_manager_(data_manager), file_manager_(file_manager)
@@ -131,6 +130,8 @@ void MusicPlayer::PlayerControl::downloadSong()
     if (song != std::nullopt) {
         this->data_manager_->addDownloadedSong(*song);
         this->data_manager_->saveLikedDownloadedSongs();
+        QString song_title = song->getTitle() + " (" + song->getId() + ")" + ".mp3";
+        this->file_manager_->download(song->getSourceUrl(), song_title);
     }
 }
 
@@ -149,6 +150,7 @@ void MusicPlayer::PlayerControl::removeSongFromDownloaded()
     if (song != std::nullopt) {
         this->data_manager_->removeSongFromDownloaded(*song);
         this->data_manager_->saveLikedDownloadedSongs();
+        //this->file_manager_->remove(song->getId());
     }
 }
 

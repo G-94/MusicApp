@@ -8,11 +8,25 @@ int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
 
+    /*
+     *
+     *  TODO: DONT FPRGET TO DO MAKE NORMAL SAVE PATH ON LOADING APP
+     *
+    */
+
+    QString dataPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+
+    QDir().mkpath(dataPath);
+
     Api::MusicApi m;
     User_Data::UserDataManager* manager = new User_Data::UserDataManager();
-    User_Data::FileManager* file_manager = new User_Data::FileManager("songs");
+    User_Data::FileManager* file_manager = new User_Data::FileManager(dataPath);
     MusicPlayer::Player * player = new MusicPlayer::Player();
     MusicPlayer::PlayerControl* p = new MusicPlayer::PlayerControl(player, manager, file_manager);
+
+    QObject::connect(file_manager, &User_Data::FileManager::downloadError, [](QString msg) {
+        qDebug() << msg;
+    });
 
     QObject::connect(p, &MusicPlayer::PlayerControl::tracklistChanged, [p]() {
         p->play();
@@ -20,11 +34,13 @@ int main(int argc, char *argv[])
 
     m.getSongsArtistsAlbumsByQuery("snoop", true);
 
-    QObject::connect(&m, &Api::MusicApi::songsByQueryLoaded, [p, manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
+    QObject::connect(&m, &Api::MusicApi::songsByQueryLoaded, [p, manager, file_manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
         for (auto& el : *res) {
             qDebug() << el.getAuthor() << el.getTitle() << el.getDuration() << el.getId() << el.getSourceUrl() << "\n";
         }
         p->setTracklist(res);
+        QString song_title = res->at(0).getTitle() + " (" + res->at(0).getId() + ")" + ".mp3";
+        file_manager->download(res->at(0).getSourceUrl(), song_title);
     });
 
     QObject::connect(&m, &Api::MusicApi::artistsListLoaded, [] (std::shared_ptr<QVector<Artists::ArtistItem>> res) {
