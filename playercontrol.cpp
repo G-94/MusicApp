@@ -1,12 +1,14 @@
 #include "playercontrol.h"
 
 
-PlayerControl::PlayerControl(MusicPlayer::Player *player,
+MusicPlayer::PlayerControl::PlayerControl(MusicPlayer::Player *player,
     User_Data::UserDataManager *data_manager, User_Data::FileManager *file_manager, QObject *parent) :
     QObject(parent), player_(player), data_manager_(data_manager), file_manager_(file_manager)
-{}
+{
+    QObject::connect(player_, &MusicPlayer::Player::songFinished, this, &PlayerControl::onSongFinished);
+}
 
-bool PlayerControl::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist)
+bool MusicPlayer::PlayerControl::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist)
 {
     if (not tracklist) {
         current_tracklist_.reset();
@@ -19,7 +21,7 @@ bool PlayerControl::setTracklist(std::shared_ptr<QVector<Song::SongItem>> trackl
     return true;
 }
 
-bool PlayerControl::setRadio(const Radio::RadioItem &radio)
+bool MusicPlayer::PlayerControl::setRadio(const Radio::RadioItem &radio)
 {
     return player_->setRadioStream(radio);
 }
@@ -30,7 +32,7 @@ bool PlayerControl::setRadio(const Radio::RadioItem &radio)
 //
 // -------------------------
 
-bool PlayerControl::play()
+bool MusicPlayer::PlayerControl::play()
 {
     this->data_manager_->addSongToHistory(getCurrentSong());
     this->data_manager_->addFamiliarSong(getCurrentSong());
@@ -44,22 +46,22 @@ bool PlayerControl::play()
     return player_->play();
 }
 
-bool PlayerControl::stop()
+bool MusicPlayer::PlayerControl::stop()
 {
     return player_->stop();
 }
 
-bool PlayerControl::pause()
+bool MusicPlayer::PlayerControl::pause()
 {
     return player_->pause();
 }
 
-void PlayerControl::setPosition(quint64 position)
+void MusicPlayer::PlayerControl::setPosition(quint64 position)
 {
     player_->setPosition(position);
 }
 
-void PlayerControl::nextSong()
+void MusicPlayer::PlayerControl::nextSong()
 {
     if (current_song_idx_ + 1 >= this->current_tracklist_->size()) {
         current_song_idx_ = 0;
@@ -68,7 +70,7 @@ void PlayerControl::nextSong()
     }
 }
 
-void PlayerControl::previousSong()
+void MusicPlayer::PlayerControl::previousSong()
 {
     if (current_song_idx_ == 0) {
         if (not this->current_tracklist_->empty())
@@ -84,24 +86,24 @@ void PlayerControl::previousSong()
 //
 // -------------------------
 
-void PlayerControl::likeSong()
+void MusicPlayer::PlayerControl::likeSong()
 {
     this->data_manager_->addLikedSong(getCurrentSong());
     this->data_manager_->saveLikedDownloadedSongs();
 }
 
-void PlayerControl::downloadSong()
+void MusicPlayer::PlayerControl::downloadSong()
 {
     this->data_manager_->addDownloadedSong(getCurrentSong());
     this->data_manager_->saveLikedDownloadedSongs();
 }
 
-void PlayerControl::removeSongFromLiked()
+void MusicPlayer::PlayerControl::removeSongFromLiked()
 {
     this->data_manager_->removeSongFromLiked(getCurrentSong());
 }
 
-void PlayerControl::removeSongFromDownloaded()
+void MusicPlayer::PlayerControl::removeSongFromDownloaded()
 {
     this->data_manager_->removeSongFromDownloaded(getCurrentSong());
 }
@@ -112,7 +114,12 @@ void PlayerControl::removeSongFromDownloaded()
 //
 // -------------------------
 
-Song::SongItem PlayerControl::getCurrentSong() const
+Song::SongItem MusicPlayer::PlayerControl::getCurrentSong() const
 {
     return this->current_tracklist_->at(this->current_song_idx_);
+}
+
+void MusicPlayer::PlayerControl::onSongFinished()
+{
+    nextSong();
 }

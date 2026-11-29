@@ -23,6 +23,8 @@
 #include "userdatamanager.h"
 #include "player.h"
 
+namespace MusicPlayer {
+
 class PlayerControl final : public QObject
 {
     Q_OBJECT
@@ -66,6 +68,10 @@ public:
 
     Song::SongItem getCurrentSong() const;
 
+private slots:
+
+    void onSongFinished();
+
 signals:
 
     void trackChanged();
@@ -76,5 +82,7 @@ signals:
     void error(const QString& msg);
 
 };
+
+}
 
 #endif // PLAYERCONTROL_H
