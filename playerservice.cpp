@@ -126,6 +126,7 @@ void MusicPlayer::PlayerService::likeSong()
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
         this->data_manager_->addLikedSong(*song);
+        this->data_manager_->syncLike(song->getId(), true);
         this->data_manager_->saveLikedDownloadedSongs();
     }
 }
@@ -135,6 +136,7 @@ void MusicPlayer::PlayerService::downloadSong()
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
         this->data_manager_->addDownloadedSong(*song);
+        this->data_manager_->syncDownload(song->getId(), true);
         this->data_manager_->saveLikedDownloadedSongs();
 
         QString song_title = song->getTitle() + " (" + song->getId() + ")" + ".mp3";
@@ -147,6 +149,7 @@ void MusicPlayer::PlayerService::removeSongFromLiked()
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
         this->data_manager_->removeSongFromLiked(*song);
+        this->data_manager_->syncLike(song->getId(), false);
         this->data_manager_->saveLikedDownloadedSongs();
     }
 }
@@ -156,6 +159,7 @@ void MusicPlayer::PlayerService::removeSongFromDownloaded()
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
         this->data_manager_->removeSongFromDownloaded(*song);
+        this->data_manager_->syncDownload(song->getId(), false);
         this->data_manager_->saveLikedDownloadedSongs();
 
         QString song_title = song->getTitle() + " (" + song->getId() + ")" + ".mp3";
@@ -239,5 +243,4 @@ void MusicPlayer::PlayerService::onRetryTimerTimeout()
         emit error("Cannot connect again cant setSong to player");
         return;
     }
-
 }

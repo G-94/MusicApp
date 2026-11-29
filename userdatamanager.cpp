@@ -572,3 +572,35 @@ bool User_Data::UserDataManager::removeSongFromDownloaded(const Song::SongItem &
 {
     return removeItem(this->downloaded_tracklist_, song);
 }
+
+// -------------------------
+//
+//    sync songs states
+//
+// -------------------------
+
+void User_Data::UserDataManager::syncLike(const QString &id, bool state)
+{
+    auto update = [this, &id, &state] (auto& tracklist) {
+        if (auto* item = getItemById(tracklist, id))
+            item->setLikeStatus(state);
+    };
+
+    update(this->liked_tracklist_);
+    update(this->downloaded_tracklist_);
+    update(this->familiar_tracklist_);
+    update(this->history_tracklist_);
+}
+
+void User_Data::UserDataManager::syncDownload(const QString &id, bool state)
+{
+    auto update = [this, &id, &state] (auto& tracklist) {
+        if (auto* item = getItemById(tracklist, id))
+            item->setDownloadStatus(state);
+    };
+
+    update(this->liked_tracklist_);
+    update(this->downloaded_tracklist_);
+    update(this->familiar_tracklist_);
+    update(this->history_tracklist_);
+}

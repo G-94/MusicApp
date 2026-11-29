@@ -177,6 +177,10 @@ public:
     bool removeSongFromLiked(const Song::SongItem& song);
     bool removeSongFromDownloaded(const Song::SongItem& song);
 
+    // sync all songs vectors
+    void syncLike(const QString& id, bool state);
+    void syncDownload(const QString& id, bool state);
+
 signals:
 
     void familiarRadiosLoaded();
