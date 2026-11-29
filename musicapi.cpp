@@ -8,6 +8,12 @@ Api::MusicApi::MusicApi(QObject *parent)
 // u"..."_sv
 using namespace Qt::StringLiterals;
 
+// -------------------------
+//
+//        public api
+//
+// -------------------------
+
 void Api::MusicApi::getSongsArtistsAlbumsByQuery(const QString &query, bool onlyOnePage)
 {
     QUrl url(HTTP_Literals::QUERY_BASE + HTTP_Literals::PAGE_BASE + HTTP_Literals::EMPTY_PAGE_STR);
@@ -101,6 +107,12 @@ void Api::MusicApi::getRadios()
 
     fetchRadiosPages(url, accumulator, 0);
 }
+
+// -------------------------
+//
+//          parsers
+//
+// -------------------------
 
 // parse page, finds albums; change result; used in fetchPage
 void Api::MusicApi::parseAlbumsFromPage(const QStringView page, AlbumsVectorPtr result)
@@ -330,6 +342,12 @@ void Api::MusicApi::parseSongsFromPage(const QList<QStringView> &songs_blocks,
     }
 }
 
+// -------------------------
+//
+//         fetchers
+//
+// -------------------------
+
 // get radios from pages/page
 void Api::MusicApi::fetchRadiosPages(QUrl url, RadiosVectorPtr accumulator, int page, bool onlyOne)
 {
@@ -465,6 +483,12 @@ void Api::MusicApi::fetchPage(QUrl url, std::shared_ptr<QVector<Song::SongItem>>
         fetchPage(next_url, accumulator, page + HTTP_Literals::PAGE_STEP, type);
     });
 }
+
+// -------------------------
+//
+//    helper inner fucncs
+//
+// -------------------------
 
 //choose signal for songs query
 void Api::MusicApi::chooseSignalSongList(EMIT_TYPE type, std::shared_ptr<QVector<Song::SongItem>> arg)
