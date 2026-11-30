@@ -53,7 +53,7 @@ bool MusicPlayer::Player::setSong(const Song::SongItem &song)
 
     QUrl url;
 
-    if (song.isDownloaded()) {
+    if () {
         if (song.getLocalPath().isEmpty())
             return false;
         url = QUrl::fromLocalFile(song.getLocalPath());

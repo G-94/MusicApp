@@ -15,7 +15,7 @@ MusicPlayer::PlayerService::PlayerService(MusicPlayer::Player *player,
     QObject::connect(player_, &MusicPlayer::Player::songLoaded, this, &PlayerService::onSongLoaded);
 }
 
-bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist)
+bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist, int song_id)
 {
     is_radio_stream_ = false;
     if (not tracklist or tracklist->isEmpty()) {
@@ -26,7 +26,7 @@ bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::Song
     }
 
     this->current_tracklist_ = tracklist;
-    current_song_idx_ = 0;
+    current_song_idx_ = song_id;
     emit tracklistChanged();
     return true;
 }

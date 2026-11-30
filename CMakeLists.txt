@@ -30,6 +30,7 @@ qt_add_executable(MusicApp
     userdatamanager.h userdatamanager.cpp
     genreitem.h genreitem.cpp
     filemanager.h filemanager.cpp
+    searchservice.h searchservice.cpp
 )
 
 # --- BASS: линкуемся прямо на 64-битную DLL ---

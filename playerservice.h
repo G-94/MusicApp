@@ -56,7 +56,7 @@ public:
 
     // set tracklist to player_, uses shared ptr to move
     //    tracklist fast from other classes and structures
-    bool setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist);
+    bool setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist, int song_id = 0);
     bool setRadio(const Radio::RadioItem& radio);
 
 public:

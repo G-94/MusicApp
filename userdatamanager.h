@@ -123,7 +123,7 @@ private:
 private:
 
     // familair songs stores up to 5000
-    void shrinkFamilairToMaxSize();
+    void shrinkFamiliarToMaxSize();
 
 private:
 

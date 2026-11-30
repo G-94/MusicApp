@@ -26,14 +26,6 @@ inline QString familiarSongsPath()
     return dir + QStringLiteral("/familiar_songs.json");
 }
 
-inline QString likedAndDownloadedFlagsPath()
-{
-    const QString dir = QStandardPaths::writableLocation(
-        QStandardPaths::AppDataLocation);
-    QDir().mkpath(dir);
-    return dir + QStringLiteral("/liked_downloaded_flags.json");
-}
-
 inline QString likedAndDownloadsSongsPath()
 {
     const QString dir = QStandardPaths::writableLocation(
