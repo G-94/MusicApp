@@ -37,7 +37,8 @@ private:
 signals:
 
     void collectionsLoaded(std::shared_ptr<QVector<Collection::CollectionItem>> result);
-    void songsInCollectionLoaded(std::shared_ptr<QVector<Collection::CollectionItem>> result);
+    void songsInCollectionLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
+    void error(QString msg);
 };
 
 }

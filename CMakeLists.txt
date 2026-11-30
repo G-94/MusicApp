@@ -33,6 +33,7 @@ qt_add_executable(MusicApp
     searchservice.h searchservice.cpp
     collectionservice.h collectionservice.cpp
     artistsservice.h artistsservice.cpp
+    albumservice.h albumservice.cpp
 )
 
 # --- BASS: линкуемся прямо на 64-битную DLL ---

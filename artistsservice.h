@@ -27,7 +27,7 @@ class ArtistsService : public QObject
 public:
     explicit ArtistsService(Api::MusicApi* api, QObject *parent = nullptr);
 
-    void getArtistCollection(const QString& id);
+    void getArtistTracklist(const QString& id);
 
 private:
 
@@ -35,7 +35,7 @@ private:
 
 signals:
 
-    void songsByArtistLoaded(std::shared_ptr<QVector<Artists::ArtistItem>> result);
+    void songsByArtistLoaded(std::shared_ptr<Song::SongItem>> result);
     void error(QString msg);
 
 };
