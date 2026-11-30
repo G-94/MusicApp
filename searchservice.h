@@ -3,7 +3,7 @@
 -------------------------------------------------------------------------
 
     SearchService is used to make
-        only search queries to api
+        only search songs, albums, artists queries to api
 
 -------------------------------------------------------------------------
 
