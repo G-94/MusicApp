@@ -61,6 +61,7 @@ private:
 signals:
 
     void songsByQueryLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
+    void songsByQueryOnePageLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
     void songsByGenreLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
     void songsByArtistLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
     void songsCollectionLoaded(std::shared_ptr<QVector<Song::SongItem>> result);

@@ -473,7 +473,12 @@ void Api::MusicApi::fetchPage(QUrl url, std::shared_ptr<QVector<Song::SongItem>>
         // parse blocks of song data html, change accumulator
         parseSongsFromPage(songs_blocks, accumulator);
 
-        if (onlyOne or page + HTTP_Literals::PAGE_STEP > 480) {
+        if (onlyOne) {
+            songsByQueryOnePageLoaded(accumulator);
+            return;
+        }
+
+        if (page + HTTP_Literals::PAGE_STEP > 480) {
             chooseSignalSongList(type, accumulator);
             return;
         }
