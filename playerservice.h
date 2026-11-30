@@ -2,12 +2,14 @@
 
 -------------------------------------------------------------------------
 
-
+    PlayerService class is used to be wrapper of
+        simple player class
+    Include file manager and current states data manager
+    Include tracklist control
 
 -------------------------------------------------------------------------
 
 */
-
 
 #ifndef PLAYERSERVICE_H
 #define PLAYERSERVICE_H
