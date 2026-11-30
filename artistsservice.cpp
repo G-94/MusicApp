@@ -7,7 +7,7 @@ Service::ArtistsService::ArtistsService(Api::MusicApi *api, QObject *parent) :
     QObject::connect(api, &Api::MusicApi::loadingSongsFailed, this, &Service::ArtistsService::error);
 }
 
-void Service::ArtistsService::getArtistCollection(const QString &id)
+void Service::ArtistsService::getArtistTracklist(const QString &id)
 {
     api_->getSongsByArtist(id);
 }

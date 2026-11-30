@@ -17,7 +17,6 @@
 #include <QVector>
 
 #include "musicapi.h"
-#include "artistitem.h"
 
 namespace Service {
 
@@ -35,7 +34,7 @@ private:
 
 signals:
 
-    void songsByArtistLoaded(std::shared_ptr<Song::SongItem>> result);
+    void songsByArtistLoaded(std::shared_ptr<QVector<Song::SongItem>> result);
     void error(QString msg);
 
 };

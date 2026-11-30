@@ -17,7 +17,6 @@
 #include <QVector>
 
 #include "musicapi.h"
-#include "albumitem.h"
 
 namespace Service {
 
