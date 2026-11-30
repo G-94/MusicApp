@@ -20,6 +20,8 @@ void Api::MusicApi::getSongsArtistsAlbumsByQuery(const QString &query, bool only
     url.setQuery(QUrlQuery{{"q", query}});
 
     if (not checkUrl(url)) {
+        emit loadingSongsFailed(Codes_Literals::INVALID_URL);
+        emit loadingAlbumsFailed(Codes_Literals::INVALID_URL);
         emit loadingArtistsFailed(Codes_Literals::INVALID_URL);
         return;
     }
@@ -27,6 +29,21 @@ void Api::MusicApi::getSongsArtistsAlbumsByQuery(const QString &query, bool only
     std::shared_ptr<QVector<Song::SongItem>> accumulator = std::make_shared<QVector<Song::SongItem>>();
 
     fetchPage(url, accumulator, 0, QUERY_SONGS_ARTISTS_ALBUMS, onlyOnePage);
+}
+
+void Api::MusicApi::getSongsByQuery(const QString &query, bool onlyOnePage)
+{
+    QUrl url(HTTP_Literals::QUERY_BASE + HTTP_Literals::PAGE_BASE + HTTP_Literals::EMPTY_PAGE_STR);
+    url.setQuery(QUrlQuery{{"q", query}});
+
+    if (not checkUrl(url)) {
+        emit loadingSongsFailed(Codes_Literals::INVALID_URL);
+        return;
+    }
+
+    std::shared_ptr<QVector<Song::SongItem>> accumulator = std::make_shared<QVector<Song::SongItem>>();
+
+    fetchPage(url, accumulator, 0, QUERY, onlyOnePage);
 }
 
 void Api::MusicApi::getSongsByGenre(QString genre, bool onlyOnePage)

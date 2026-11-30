@@ -46,6 +46,7 @@ public:
     explicit MusicApi(QObject *parent = nullptr);
 
     void getSongsArtistsAlbumsByQuery(const QString& query, bool onlyOnePage = false);
+    void getSongsByQuery(const QString& query, bool onlyOnePage = false);
     void getSongsByGenre(QString genre, bool onlyOnePage = false);
     void getSongsByArtist(QString artist_id, bool onlyOnePage = false);
     void getSongsCollection(QString collection_id);
