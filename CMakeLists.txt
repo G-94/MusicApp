@@ -9,8 +9,8 @@ qt_standard_project_setup()
 qt_add_executable(MusicApp
     WIN32 MACOSX_BUNDLE
     main.cpp
-    mainwindow.cpp
-    mainwindow.h
+
+
     musicapi.h musicapi.cpp
     songitem.h songitem.cpp
     config.h
