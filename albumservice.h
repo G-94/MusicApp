@@ -3,7 +3,7 @@
 -------------------------------------------------------------------------
 
     AlbumService is used to make
-        only album queries to api
+        only album queries to api, find songs in album
 
 -------------------------------------------------------------------------
 

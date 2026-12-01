@@ -3,7 +3,7 @@
 -------------------------------------------------------------------------
 
     ArtistsService is used to make
-        only artists queries to api
+        only artists queries to api, find artist songs
 
 -------------------------------------------------------------------------
 

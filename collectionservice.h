@@ -3,7 +3,8 @@
 -------------------------------------------------------------------------
 
     CollectionService is used to make
-        only collections queries to api
+        only collections queries to api,
+            find songs in collection, load collections
 
 -------------------------------------------------------------------------
 
