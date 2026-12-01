@@ -34,6 +34,9 @@ bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::Song
 bool MusicPlayer::PlayerService::setRadio(const Radio::RadioItem &radio)
 {
     is_radio_stream_ = true;
+    this->data_manager_->addFamiliarRadio(radio);
+    this->data_manager_->incrementFamiliarRadioCounter(radio.getId());
+    this->data_manager_->saveFamiliarRadios();
     return player_->setRadioStream(radio);
 }
 
