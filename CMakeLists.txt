@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(MusicApp LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network Multimedia)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Network Multimedia)
 
 qt_standard_project_setup()
 
@@ -37,6 +37,15 @@ qt_add_executable(MusicApp
     genreservice.h genreservice.cpp
 )
 
+# --- QML-модуль ---
+qt_add_qml_module(MusicApp
+    URI MusicApp
+    VERSION 1.0
+    QML_FILES
+        Main.qml
+        QML_FILES Main.qml
+)
+
 # --- BASS: линкуемся прямо на 64-битную DLL ---
 set(BASS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs/bass")
 target_include_directories(MusicApp PRIVATE ${BASS_DIR})
@@ -46,7 +55,10 @@ target_link_libraries(MusicApp PRIVATE ${BASS_DIR}/bass.dll)
 target_link_libraries(MusicApp
     PRIVATE
         Qt6::Core
-        Qt6::Widgets
+        Qt6::Gui
+        Qt6::Qml
+        Qt6::Quick
+        Qt6::QuickControls2
         Qt6::Network
         Qt6::Multimedia
 )

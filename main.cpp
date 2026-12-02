@@ -1,12 +1,17 @@
-#include <QApplication>
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QStandardPaths>
+#include <QDir>
 
 #include "musicapi.h"
 #include "playerservice.h"
 #include "userdatamanager.h"
+#include "searchservice.h"
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
+    QGuiApplication a(argc, argv);
 
     /*
      *
@@ -23,6 +28,7 @@ int main(int argc, char *argv[])
     User_Data::FileManager* file_manager = new User_Data::FileManager(dataPath);
     MusicPlayer::Player * player = new MusicPlayer::Player();
     MusicPlayer::PlayerService* p = new MusicPlayer::PlayerService(player, manager, file_manager);
+    Service::SearchService* s = new Service::SearchService(&m);
 
     QObject::connect(file_manager, &User_Data::FileManager::downloadError, [](QString msg) {
         qDebug() << msg;
@@ -32,9 +38,7 @@ int main(int argc, char *argv[])
         p->play();
     });
 
-    m.getSongsArtistsAlbumsByQuery("snoop", true);
-
-    QObject::connect(&m, &Api::MusicApi::songsByQueryLoaded, [p, manager, file_manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
+    QObject::connect(s, &Service::SearchService::songsOnePageFind, [p, manager, file_manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
         for (auto& el : *res) {
             qDebug() << el.getAuthor() << el.getTitle() << el.getDuration() << el.getId() << el.getSourceUrl() << "\n";
         }
@@ -43,17 +47,27 @@ int main(int argc, char *argv[])
         file_manager->download(res->at(0).getSourceUrl(), song_title);
     });
 
-    QObject::connect(&m, &Api::MusicApi::artistsListLoaded, [] (std::shared_ptr<QVector<Artists::ArtistItem>> res) {
+    QObject::connect(s, &Service::SearchService::songsFind, [p, manager, file_manager] (std::shared_ptr<QVector<Song::SongItem>> res) {
+        qDebug() << "SECOND REQUEST";
+
+        for (auto& el : *res) {
+            qDebug() << el.getAuthor() << el.getTitle() << el.getDuration() << el.getId() << el.getSourceUrl() << "\n";
+        }
+    });
+
+    QObject::connect(s, &Service::SearchService::artistsFind, [] (std::shared_ptr<QVector<Artists::ArtistItem>> res) {
         for (auto& el : *res) {
             qDebug() << el.getName() << el.getId() << "\n";
         }
     });
 
-    QObject::connect(&m, &Api::MusicApi::albumsListLoaded, [] (std::shared_ptr<QVector<Album::AlbumItem>> res) {
+    QObject::connect(s, &Service::SearchService::albumsFind, [] (std::shared_ptr<QVector<Album::AlbumItem>> res) {
         for (auto& el : *res) {
             qDebug() << el.getTitle() << el.getYear() << el.getId() << "\n";
         }
     });
+
+    s->search("Eminem");
 
     // m.getSongsByGenre("51");
 
@@ -119,5 +133,13 @@ int main(int argc, char *argv[])
     //     }
     // });
 
-    return QApplication::exec();
+    QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty("playerService", p);
+    engine.rootContext()->setContextProperty("userDataManager", manager);
+    engine.rootContext()->setContextProperty("musicApi", &m);
+    engine.loadFromModule("MusicApp", "Main");
+    if (engine.rootObjects().isEmpty())
+        return -1;
+
+    return a.exec();
 }
