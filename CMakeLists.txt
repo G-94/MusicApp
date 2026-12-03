@@ -44,6 +44,7 @@ qt_add_qml_module(MusicApp
     QML_FILES
         Main.qml
         QML_FILES Main.qml
+        SOURCES localsearchservice.h localsearchservice.cpp
 )
 
 # --- BASS: линкуемся прямо на 64-битную DLL ---
