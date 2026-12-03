@@ -1,5 +1,40 @@
 #include "localsearchservice.h"
 
-LocalSearchService::LocalSearchService(QObject *parent)
-    : QObject{parent}
+Service::LocalSearchService::LocalSearchService(User_Data::UserDataManager *manager, QObject *parent) :
+    QObject(parent), manager_(manager)
 {}
+
+QVector<Song::SongItem> Service::LocalSearchService::findInLiked(const QString &query) const
+{
+
+}
+
+QVector<Song::SongItem> Service::LocalSearchService::findInDownloaded(const QString &query) const
+{
+
+}
+
+QVector<Artists::ArtistItem> Service::LocalSearchService::findInArtists(const QString &query) const
+{
+
+}
+
+QVector<Collection::CollectionItem> Service::LocalSearchService::findInCollections(const QString &query) const
+{
+
+}
+
+QVector<Album::AlbumItem> Service::LocalSearchService::findInAlbums(const QString &query) const
+{
+
+}
+
+QVector<Radio::RadioItem> Service::LocalSearchService::findInRadios(const QString &query) const
+{
+
+}
+
+QVector<Genre::GenreItem> Service::LocalSearchService::findInGenres(const QString &query) const
+{
+
+}
