@@ -6,7 +6,8 @@ Service::LocalSearchService::LocalSearchService(User_Data::UserDataManager *mana
 
 QVector<Song::SongItem> Service::LocalSearchService::findInLiked(const QString &query) const
 {
-
+    QVector<Song::SongItem> result;
+    const QVector<Song::SongItem>& tracklist = this->manager_->getLikedTracklist();
 }
 
 QVector<Song::SongItem> Service::LocalSearchService::findInDownloaded(const QString &query) const
