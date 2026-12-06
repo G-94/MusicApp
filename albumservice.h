@@ -20,7 +20,7 @@
 
 namespace Service {
 
-class AlbumService : public QObject
+class AlbumService final : public QObject
 {
     Q_OBJECT
 public:

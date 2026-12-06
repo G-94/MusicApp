@@ -6,8 +6,14 @@ Service::LocalSearchService::LocalSearchService(User_Data::UserDataManager *mana
 
 QVector<Song::SongItem> Service::LocalSearchService::findInLiked(const QString &query) const
 {
+    const QString query_low = query.toLower();
     QVector<Song::SongItem> result;
     const QVector<Song::SongItem>& tracklist = this->manager_->getLikedTracklist();
+    std::copy_if(tracklist.begin(), tracklist.end(), result.begin(), [&query_low](const Song::SongItem& item) {
+        return item.getTitle().toLower() == query_low or
+               item.getAuthor().toLower() == query_low;
+    });
+    return result;
 }
 
 QVector<Song::SongItem> Service::LocalSearchService::findInDownloaded(const QString &query) const

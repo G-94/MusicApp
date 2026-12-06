@@ -22,7 +22,7 @@
 
 namespace Service {
 
-class CollectionService : public QObject
+class CollectionService final : public QObject
 {
     Q_OBJECT
 public:

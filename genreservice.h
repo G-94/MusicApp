@@ -20,7 +20,7 @@
 
 namespace Service {
 
-class GenreService : public QObject
+class GenreService final : public QObject
 {
     Q_OBJECT
 public:

@@ -16,6 +16,7 @@
 #include <QObject>
 #include <QVector>
 #include <QString>
+#include <algorithm>
 
 #include "userdatamanager.h"
 #include "songitem.h"
