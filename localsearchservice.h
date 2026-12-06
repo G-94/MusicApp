@@ -18,7 +18,6 @@
 #include <QString>
 #include <algorithm>
 
-#include "userdatamanager.h"
 #include "songitem.h"
 #include "artistitem.h"
 #include "albumitem.h"
@@ -28,23 +27,27 @@
 
 namespace Service {
 
-class LocalSearchService : public QObject
+class LocalSearchService final : public QObject
 {
     Q_OBJECT
 public:
-    explicit LocalSearchService(User_Data::UserDataManager* manager, QObject *parent = nullptr);
+    explicit LocalSearchService(QObject *parent = nullptr);
 
-    QVector<Song::SongItem> findInLiked(const QString& query) const;
-    QVector<Song::SongItem> findInDownloaded(const QString& query) const;
-    QVector<Artists::ArtistItem> findInArtists(const QString& query) const;
-    QVector<Collection::CollectionItem> findInCollections(const QString& query) const;
-    QVector<Album::AlbumItem> findInAlbums(const QString& query) const;
-    QVector<Radio::RadioItem> findInRadios(const QString& query) const;
-    QVector<Genre::GenreItem> findInGenres(const QString& query) const;
+    QVector<Song::SongItem> findInTracklist(const QString& query, const QVector<Song::SongItem>& items);
+    QVector<Artists::ArtistItem> findInArtists(const QString& query, const QVector<Artists::ArtistItem>& items);
+    QVector<Collection::CollectionItem> findInCollections(const QString& query, const QVector<Collection::CollectionItem>& items);
+    QVector<Album::AlbumItem> findInAlbums(const QString& query, const QVector<Album::AlbumItem>& items);
+    QVector<Radio::RadioItem> findInRadios(const QString& query, const QVector<Radio::RadioItem>& items);
+    QVector<Genre::GenreItem> findInGenres(const QString& query, const QVector<Genre::GenreItem>& items);
 
 private:
 
-    User_Data::UserDataManager* manager_;
+    template <typename Container, typename Predicate>
+    static QVector<typename Container::value_type> findIn(const Container& items, Predicate pred) {
+        QVector<typename Container::value_type> result;
+        std::copy_if(items.begin(), items.end(), std::back_inserter(result), pred);
+        return result;
+    }
 
 };
 
