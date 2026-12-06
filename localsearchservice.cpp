@@ -1,47 +1,55 @@
 #include "localsearchservice.h"
 
-Service::LocalSearchService::LocalSearchService(User_Data::UserDataManager *manager, QObject *parent) :
-    QObject(parent), manager_(manager)
+Service::LocalSearchService::LocalSearchService(QObject *parent) :
+    QObject(parent)
 {}
 
-QVector<Song::SongItem> Service::LocalSearchService::findInLiked(const QString &query) const
+QVector<Song::SongItem> Service::LocalSearchService::findInTracklist(const QString &query, const QVector<Song::SongItem> &items)
 {
     const QString query_low = query.toLower();
-    QVector<Song::SongItem> result;
-    const QVector<Song::SongItem>& tracklist = this->manager_->getLikedTracklist();
-    std::copy_if(tracklist.begin(), tracklist.end(), result.begin(), [&query_low](const Song::SongItem& item) {
-        return item.getTitle().toLower() == query_low or
-               item.getAuthor().toLower() == query_low;
+    return findIn(items, [&query_low](const Song::SongItem& item) {
+       return item.getTitle().toLower().contains(query_low) or
+               item.getAuthor().toLower().contains(query_low);
     });
-    return result;
 }
 
-QVector<Song::SongItem> Service::LocalSearchService::findInDownloaded(const QString &query) const
+QVector<Artists::ArtistItem> Service::LocalSearchService::findInArtists(const QString &query, const QVector<Artists::ArtistItem> &items)
 {
-
+    const QString query_low = query.toLower();
+    return findIn(items, [&query_low](const Artists::ArtistItem& item) {
+        return item.getName().toLower().contains(query_low);
+    });
 }
 
-QVector<Artists::ArtistItem> Service::LocalSearchService::findInArtists(const QString &query) const
+QVector<Collection::CollectionItem> Service::LocalSearchService::findInCollections(const QString &query, const QVector<Collection::CollectionItem> &items)
 {
-
+    const QString query_low = query.toLower();
+    return findIn(items, [&query_low](const Collection::CollectionItem& item) {
+        return item.getTitle().toLower().contains(query_low);
+    });
 }
 
-QVector<Collection::CollectionItem> Service::LocalSearchService::findInCollections(const QString &query) const
+QVector<Album::AlbumItem> Service::LocalSearchService::findInAlbums(const QString &query, const QVector<Album::AlbumItem> &items)
 {
-
+    const QString query_low = query.toLower();
+    return findIn(items, [&query_low](const Album::AlbumItem& item) {
+        return item.getTitle().toLower().contains(query_low) or
+               item.getYear() == query_low;
+    });
 }
 
-QVector<Album::AlbumItem> Service::LocalSearchService::findInAlbums(const QString &query) const
+QVector<Radio::RadioItem> Service::LocalSearchService::findInRadios(const QString &query, const QVector<Radio::RadioItem> &items)
 {
-
+    const QString query_low = query.toLower();
+    return findIn(items, [&query_low](const Radio::RadioItem& item) {
+        return item.getTitle().toLower().contains(query_low);
+    });
 }
 
-QVector<Radio::RadioItem> Service::LocalSearchService::findInRadios(const QString &query) const
+QVector<Genre::GenreItem> Service::LocalSearchService::findInGenres(const QString &query, const QVector<Genre::GenreItem> &items)
 {
-
-}
-
-QVector<Genre::GenreItem> Service::LocalSearchService::findInGenres(const QString &query) const
-{
-
+    const QString query_low = query.toLower();
+    return findIn(items, [&query_low](const Genre::GenreItem& item) {
+        return item.getTitle().toLower().contains(query_low);
+    });
 }
