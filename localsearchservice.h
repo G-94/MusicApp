@@ -4,7 +4,7 @@
 
     LocalSearchService is used to make
         the local search in user's collection,
-        find songs, albums snd artists from userdatamanager
+        find songs, albums snd artists
 
 -------------------------------------------------------------------------
 
