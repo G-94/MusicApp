@@ -6,19 +6,19 @@
 
 namespace HTTP_Literals {
 
-inline const QString SOURCE_URL_ADDITIONAL = QStringLiteral("https://ru.hitmox.net");
+inline const QString SOURCE_URL_ADDITIONAL = QStringLiteral("https://rum.hitmotop.com/");
 
-inline const QString QUERY_BASE = QStringLiteral("https://ru.hitmox.net/search");
-inline const QString GENRE_BASE = QStringLiteral("https://ru.hitmox.net/genre/");
-inline const QString COLLECTION_BASE = QStringLiteral("https://ru.hitmox.net/collection/");
-inline const QString ALBUM_BASE = QStringLiteral("https://ru.hitmox.net/album/");
-inline const QString ARTISTS_BASE = QStringLiteral("https://ru.hitmox.net/artist/");
-inline const QString COLLECTIONS_BASE = QStringLiteral("https://ru.hitmox.net/collections");
+inline const QString QUERY_BASE = QStringLiteral("https://rum.hitmotop.com/search");
+inline const QString GENRE_BASE = QStringLiteral("https://rum.hitmotop.com/genre/");
+inline const QString COLLECTION_BASE = QStringLiteral("https://rum.hitmotop.com/collection/");
+inline const QString ALBUM_BASE = QStringLiteral("https://rum.hitmotop.com/album/");
+inline const QString ARTISTS_BASE = QStringLiteral("https://rum.hitmotop.com/artist/");
+inline const QString COLLECTIONS_BASE = QStringLiteral("https://rum.hitmotop.com/collections");
 
 inline const QString PAGE_BASE = QStringLiteral("/start/");
 inline constexpr int PAGE_STEP = 48;
 
-inline const QString RADIO_BASE = QStringLiteral("https://ru.hitmox.net/radio");
+inline const QString RADIO_BASE = QStringLiteral("https://rum.hitmotop.com/radio");
 inline constexpr int MAX_RADIOS = 700;
 
 inline const QString EMPTY_PAGE_STR = QStringLiteral("---");
