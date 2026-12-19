@@ -1,6 +1,6 @@
 #include "helperfunctions.h"
 
-quint32 Helper::castTextDurationToInt(const QString &duration) noexcept
+quint64 Helper::castTextDurationToInt(const QString &duration) noexcept
 {
     QList<QStringView> parts = QStringView(duration).split(':');
     try {

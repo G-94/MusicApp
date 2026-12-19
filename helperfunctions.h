@@ -20,7 +20,7 @@
 #include "config.h"
 
 namespace Helper {
-unsigned int castTextDurationToInt(const QString& duration) noexcept;
+quint64 castTextDurationToInt(const QString& duration) noexcept;
 
 QString checkSourceUrl(QString url);
 
