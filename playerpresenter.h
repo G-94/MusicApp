@@ -22,7 +22,7 @@
 
 namespace Presenters {
 
-class PlayerPresenter : public QObject
+class PlayerPresenter final : public QObject
 {
     Q_OBJECT
     QML_ELEMENT

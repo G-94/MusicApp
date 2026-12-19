@@ -26,7 +26,7 @@
 
 namespace Presenters {
 
-class SearchPresenter : public QObject
+class SearchPresenter final : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
