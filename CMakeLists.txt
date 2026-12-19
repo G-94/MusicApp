@@ -59,6 +59,7 @@ qt_add_qml_module(MusicApp
         icons/wave.svg
         icons/shuffle.svg
         SOURCES playerpresenter.h playerpresenter.cpp
+        SOURCES searchpresenter.h searchpresenter.cpp
 )
 
 # --- BASS: ваши существующие настройки ---
