@@ -4,7 +4,10 @@
 
     SongItem class store songs main data:
 
-    author_, title_, text_duration_ is used like meta-data
+    author_,
+    title_,
+    text_duration_
+        ---> is used like meta-data
     source_url_ provides access to download and play songs
     id_ is used to find track
     duration_ what integer type used for play tracks
@@ -42,7 +45,7 @@ public:
     QString getTitle() const noexcept;
     QString getAuthor() const noexcept;
     QString getTextDuration() const noexcept;
-    unsigned short getDuration() const noexcept;
+    qint64 getDuration() const noexcept;
     QString getId() const noexcept;
     QString getSourceUrl() const noexcept;
     QString getImgUrl() const noexcept;
@@ -65,7 +68,7 @@ private:
     QString title_;
     QString author_;
 
-    unsigned short duration_;
+    qint64 duration_;
     QString text_duration_;
 
     QString id_;

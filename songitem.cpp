@@ -25,7 +25,7 @@ QString Song::SongItem::getTextDuration() const noexcept
     return text_duration_;
 }
 
-unsigned short Song::SongItem::getDuration() const noexcept
+qint64 Song::SongItem::getDuration() const noexcept
 {
     return duration_;
 }
