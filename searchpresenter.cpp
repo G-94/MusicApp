@@ -74,6 +74,13 @@ void Presenters::SearchPresenter::search(const QString &query)
         return;
     }
 
+    // reset old states
+    all_tracks_.reset();
+    total_pages_ = 1;
+    current_page_ = 1;
+    emit currentPageChanged();
+    emit totalPagesChanged();
+
     query_ = query;
     emit queryChanged();
 
@@ -99,6 +106,10 @@ void Presenters::SearchPresenter::nextPage()
     if (not has_more_ or is_loading_) return;
     ++current_page_;
     emit currentPageChanged();
+
+    buildTracklistForCurrentPage();
+    has_more_ = current_page_ < total_pages_;
+    emit hasMoreChanged();
 }
 
 void Presenters::SearchPresenter::prevPage()
@@ -106,6 +117,10 @@ void Presenters::SearchPresenter::prevPage()
     if (current_page_ == 1 or is_loading_) return;
     --current_page_;
     emit currentPageChanged();
+
+    buildTracklistForCurrentPage();
+    has_more_ = current_page_ < total_pages_;
+    emit hasMoreChanged();
 }
 
 void Presenters::SearchPresenter::reset()
@@ -114,7 +129,9 @@ void Presenters::SearchPresenter::reset()
     artists_.clear();
     albums_.clear();
     tracks_.clear();
+    all_tracks_.reset();
     current_page_ = 1;
+    total_pages_ = 1;
     has_more_ = false;
     is_loading_ = false;
     error_.clear();
@@ -124,7 +141,10 @@ void Presenters::SearchPresenter::reset()
     emit albumsChanged();
     emit tracksChanged();
     emit currentPageChanged();
+    emit totalPagesChanged();
     emit hasMoreChanged();
+    emit loadingChanged();
+    emit error();
 }
 
 // -------------------------
@@ -144,6 +164,39 @@ void Presenters::SearchPresenter::setError(const QString &msg)
     error_ = msg;
     if (not msg.isEmpty())
         emit error();
+}
+
+// -------------------------
+//
+// current tracklist builder
+//
+// -------------------------
+
+void Presenters::SearchPresenter::buildTracklistForCurrentPage()
+{
+    tracks_.clear();
+
+    if (!all_tracks_) {
+        emit tracksChanged();
+        return;
+    }
+
+    const int start = (current_page_ - 1) * kTracksPerPage;
+    const int end = qMin(start + kTracksPerPage, all_tracks_->size());
+
+    for (int i = start; i < end; ++i) {
+        const Song::SongItem& s = all_tracks_->at(i);
+
+        QVariantMap ui_item;
+        ui_item["id"] = s.getId();
+        ui_item["title"] = s.getTitle();
+        ui_item["author"] = s.getAuthor();
+        ui_item["duration"] = s.getDuration();
+        ui_item["textDuration"] = s.getTextDuration();
+        tracks_.append(ui_item);
+    }
+
+    emit tracksChanged();
 }
 
 // -------------------------
@@ -189,16 +242,38 @@ void Presenters::SearchPresenter::onAlbumsFound(std::shared_ptr<QVector<Album::A
 
 void Presenters::SearchPresenter::onSongsOnePageFound(std::shared_ptr<QVector<Song::SongItem>> result)
 {
+    all_tracks_ = result;
+    total_pages_ = 1;
+    emit totalPagesChanged();
 
+    current_page_ = 1;
+    emit currentPageChanged();
+
+    buildTracklistForCurrentPage();
+    has_more_ = current_page_ < total_pages_;
+    emit hasMoreChanged();
+
+    setLoading(false);
 }
 
 void Presenters::SearchPresenter::onSongsFound(std::shared_ptr<QVector<Song::SongItem>> result)
 {
+    if (not all_tracks_)
+        all_tracks_ = std::make_shared<QVector<Song::SongItem>>();
+    all_tracks_ = result;
 
+    // count new total pages with extra pages
+    total_pages_ = (all_tracks_->size() + kTracksPerPage - 1) / kTracksPerPage;
+    if (total_pages_ < 1) total_pages_ = 1;
+    emit totalPagesChanged();
+
+    buildTracklistForCurrentPage();
+    has_more_ = current_page_ < total_pages_;
+    emit hasMoreChanged();
 }
 
 void Presenters::SearchPresenter::onError(const QString &msg)
 {
-
+    setLoading(false);
+    setError(msg);
 }
-

@@ -82,6 +82,11 @@ private:
 
 private:
 
+    // get tracklist for current page
+    void buildTracklistForCurrentPage();
+
+private:
+
     Service::SearchService* search_service_;
 
     // search states and results
