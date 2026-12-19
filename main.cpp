@@ -6,11 +6,19 @@
 
 #include "musicapi.h"
 #include "playerservice.h"
+#include "artistsservice.h"
+#include "collectionservice.h"
+#include "albumservice.h"
+#include "genreservice.h"
+#include "localsearchservice.h"
 #include "userdatamanager.h"
 #include "searchservice.h"
 
 int main(int argc, char *argv[])
 {
+
+
+
 
 
 #if false
@@ -147,7 +155,5 @@ int main(int argc, char *argv[])
 
     return a.exec();
 #endif
-
-
 
 }

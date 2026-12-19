@@ -41,7 +41,7 @@ public:
     UserDataManager(QObject *parent = nullptr);
 
     //async func that loads all user data
-    void preloadUserData(std::shared_ptr<Api::MusicApi> music_api);
+    void preloadUserData();
 
 public:
 
@@ -64,11 +64,6 @@ private:
     void loadFamiliarAlbums();
     void loadFamiliarCollections();
     void loadGenresList();
-
-public:
-
-    // async load radios
-    void loadRadiosOnline(std::shared_ptr<Api::MusicApi> api);
 
 public:
 

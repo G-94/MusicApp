@@ -3,7 +3,7 @@
 User_Data::UserDataManager::UserDataManager(QObject *parent) : QObject(parent)
 {}
 
-void User_Data::UserDataManager::preloadUserData(std::shared_ptr<Api::MusicApi> music_api)
+void User_Data::UserDataManager::preloadUserData()
 {
     loadLikedDownloadedSongs();
     loadFamiliarSongs();
@@ -11,7 +11,6 @@ void User_Data::UserDataManager::preloadUserData(std::shared_ptr<Api::MusicApi> 
     loadFamiliarArtists();
     loadFamiliarCollections();
     loadFamiliarRadios();
-    loadRadiosOnline(music_api);
     loadGenresList();
 }
 
@@ -363,18 +362,6 @@ void User_Data::UserDataManager::loadGenresList()
     });
 
     watcher->setFuture(future);
-}
-
-void User_Data::UserDataManager::loadRadiosOnline(std::shared_ptr<Api::MusicApi> api)
-{
-    QObject::connect(api.get(), &Api::MusicApi::radiosListLoaded, this,
-        [this](std::shared_ptr<QVector<Radio::RadioItem>> result) {
-            if (result)
-                this->radio_stations_list_ = std::move(*result);
-            emit radiosOnlineLoaded();
-    });
-
-    api->getRadios();
 }
 
 // -------------------------
