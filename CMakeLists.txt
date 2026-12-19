@@ -1,16 +1,14 @@
 cmake_minimum_required(VERSION 3.19)
 project(MusicApp LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Network Multimedia)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Network Multimedia Svg)
 
 qt_standard_project_setup()
 
-# --- Основное приложение ---
+# --- Основное приложение (список исходников из вашего проекта) ---
 qt_add_executable(MusicApp
     WIN32 MACOSX_BUNDLE
     main.cpp
-
-
     musicapi.h musicapi.cpp
     songitem.h songitem.cpp
     config.h
@@ -21,8 +19,7 @@ qt_add_executable(MusicApp
     albumitem.h albumitem.cpp
     collectionitem.h collectionitem.cpp
     musicitem.h musicitem.cpp
-    userdataloader.h
-    userdataloader.cpp
+    userdataloader.h userdataloader.cpp
     paths.h
     player.h player.cpp
     networkbypass.h networkbypass.cpp
@@ -35,20 +32,35 @@ qt_add_executable(MusicApp
     artistsservice.h artistsservice.cpp
     albumservice.h albumservice.cpp
     genreservice.h genreservice.cpp
+    localsearchservice.h localsearchservice.cpp
+    radioservice.h radioservice.cpp
 )
 
-# --- QML-модуль ---
+# URI и имя Main сохранены: engine.loadFromModule("MusicApp", "Main").
 qt_add_qml_module(MusicApp
     URI MusicApp
     VERSION 1.0
     QML_FILES
         Main.qml
-        QML_FILES Main.qml
-        SOURCES localsearchservice.h localsearchservice.cpp
-        SOURCES radioservice.h radioservice.cpp
+        Theme.qml
+        Icon.qml
+        PlayerGeometry.qml
+    RESOURCES
+        icons/home.svg
+        icons/compass.svg
+        icons/library.svg
+        icons/search.svg
+        icons/play.svg
+        icons/pause.svg
+        icons/prev.svg
+        icons/next.svg
+        icons/heart.svg
+        icons/download.svg
+        icons/wave.svg
+        icons/shuffle.svg
 )
 
-# --- BASS: линкуемся прямо на 64-битную DLL ---
+# --- BASS: ваши существующие настройки ---
 set(BASS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs/bass")
 target_include_directories(MusicApp PRIVATE ${BASS_DIR})
 target_link_libraries(MusicApp PRIVATE ${BASS_DIR}/bass.dll)
@@ -63,6 +75,7 @@ target_link_libraries(MusicApp
         Qt6::QuickControls2
         Qt6::Network
         Qt6::Multimedia
+        Qt6::Svg
 )
 
 # --- Копирование DLL BASS в папку сборки ---
@@ -76,7 +89,7 @@ add_custom_command(TARGET MusicApp POST_BUILD
     COMMENT "Copying BASS DLLs to output directory"
 )
 
-# --- Установка (только приложение) ---
+# --- Установка ---
 install(TARGETS MusicApp
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
