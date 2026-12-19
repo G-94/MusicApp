@@ -1,6 +1,6 @@
 #include "playerservice.h"
 
-MusicPlayer::PlayerService::PlayerService(MusicPlayer::Player *player,
+Service::PlayerService::PlayerService(MusicPlayer::Player *player,
     User_Data::UserDataManager *data_manager, User_Data::FileManager *file_manager, QObject *parent) :
     QObject(parent), player_(player), data_manager_(data_manager), file_manager_(file_manager)
 {
@@ -15,7 +15,7 @@ MusicPlayer::PlayerService::PlayerService(MusicPlayer::Player *player,
     QObject::connect(player_, &MusicPlayer::Player::songLoaded, this, &PlayerService::onSongLoaded);
 }
 
-bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist, int song_id)
+bool Service::PlayerService::setTracklist(std::shared_ptr<QVector<Song::SongItem>> tracklist, int song_id)
 {
     is_radio_stream_ = false;
     if (not tracklist or tracklist->isEmpty()) {
@@ -31,7 +31,7 @@ bool MusicPlayer::PlayerService::setTracklist(std::shared_ptr<QVector<Song::Song
     return true;
 }
 
-bool MusicPlayer::PlayerService::setRadio(const Radio::RadioItem &radio)
+bool Service::PlayerService::setRadio(const Radio::RadioItem &radio)
 {
     is_radio_stream_ = true;
     this->data_manager_->addFamiliarRadio(radio);
@@ -46,7 +46,7 @@ bool MusicPlayer::PlayerService::setRadio(const Radio::RadioItem &radio)
 //
 // -------------------------
 
-void MusicPlayer::PlayerService::play()
+void Service::PlayerService::play()
 {
     if (is_radio_stream_) {
         if (not player_->play()) {
@@ -77,24 +77,24 @@ void MusicPlayer::PlayerService::play()
     }
 }
 
-bool MusicPlayer::PlayerService::stop()
+bool Service::PlayerService::stop()
 {
     emit stateChanged(false);
     return player_->stop();
 }
 
-bool MusicPlayer::PlayerService::pause()
+bool Service::PlayerService::pause()
 {
     emit stateChanged(false);
     return player_->pause();
 }
 
-void MusicPlayer::PlayerService::setPosition(quint64 position)
+void Service::PlayerService::setPosition(quint64 position)
 {
     player_->setPosition(position);
 }
 
-void MusicPlayer::PlayerService::nextSong()
+void Service::PlayerService::nextSong()
 {
     if (not current_tracklist_ or current_tracklist_->isEmpty()) return;
 
@@ -106,7 +106,7 @@ void MusicPlayer::PlayerService::nextSong()
     emit trackChanged();
 }
 
-void MusicPlayer::PlayerService::previousSong()
+void Service::PlayerService::previousSong()
 {
     if (not current_tracklist_ or current_tracklist_->isEmpty()) return;
 
@@ -124,7 +124,7 @@ void MusicPlayer::PlayerService::previousSong()
 //
 // -------------------------
 
-void MusicPlayer::PlayerService::likeSong()
+void Service::PlayerService::likeSong()
 {
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
@@ -134,7 +134,7 @@ void MusicPlayer::PlayerService::likeSong()
     }
 }
 
-void MusicPlayer::PlayerService::downloadSong()
+void Service::PlayerService::downloadSong()
 {
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
@@ -147,7 +147,7 @@ void MusicPlayer::PlayerService::downloadSong()
     }
 }
 
-void MusicPlayer::PlayerService::removeSongFromLiked()
+void Service::PlayerService::removeSongFromLiked()
 {
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
@@ -157,7 +157,7 @@ void MusicPlayer::PlayerService::removeSongFromLiked()
     }
 }
 
-void MusicPlayer::PlayerService::removeSongFromDownloaded()
+void Service::PlayerService::removeSongFromDownloaded()
 {
     std::optional<Song::SongItem> song = getCurrentSong();
     if (song != std::nullopt) {
@@ -176,7 +176,7 @@ void MusicPlayer::PlayerService::removeSongFromDownloaded()
 //
 // -------------------------
 
-std::optional<Song::SongItem> MusicPlayer::PlayerService::getCurrentSong() const
+std::optional<Song::SongItem> Service::PlayerService::getCurrentSong() const
 {
     if (!current_tracklist_ or current_song_idx_ < 0 or
         current_song_idx_ >= current_tracklist_->size()) return std::nullopt;
@@ -184,12 +184,12 @@ std::optional<Song::SongItem> MusicPlayer::PlayerService::getCurrentSong() const
     return this->current_tracklist_->at(this->current_song_idx_);
 }
 
-bool MusicPlayer::PlayerService::isRadioStream() const noexcept
+bool Service::PlayerService::isRadioStream() const noexcept
 {
     return is_radio_stream_;
 }
 
-void MusicPlayer::PlayerService::setRandomCurrentSong()
+void Service::PlayerService::setRandomCurrentSong()
 {
     int random_idx;
     do {
@@ -205,14 +205,14 @@ void MusicPlayer::PlayerService::setRandomCurrentSong()
 //
 // -------------------------
 
-void MusicPlayer::PlayerService::onSongFinished()
+void Service::PlayerService::onSongFinished()
 {
     nextSong();
     emit trackFinished();
     play();
 }
 
-void MusicPlayer::PlayerService::onSongLoaded()
+void Service::PlayerService::onSongLoaded()
 {
     if (not player_->play()) {
         emit error("Cannot play loaded song");
@@ -230,7 +230,7 @@ void MusicPlayer::PlayerService::onSongLoaded()
     emit stateChanged(true);
 }
 
-void MusicPlayer::PlayerService::onErrorOccured(QMediaPlayer::Error err, const QString &msg)
+void Service::PlayerService::onErrorOccured(QMediaPlayer::Error err, const QString &msg)
 {
     if (err == QMediaPlayer::NetworkError or err == QMediaPlayer::ResourceError) {
         std::optional<Song::SongItem> song = getCurrentSong();
@@ -244,7 +244,7 @@ void MusicPlayer::PlayerService::onErrorOccured(QMediaPlayer::Error err, const Q
     }
 }
 
-void MusicPlayer::PlayerService::onRetryTimerTimeout()
+void Service::PlayerService::onRetryTimerTimeout()
 {
     if (retry_attempts_ >= 3) { // максимум 3 попытки
         emit error("Cannot connect again");

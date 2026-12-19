@@ -26,7 +26,7 @@
 #include "userdatamanager.h"
 #include "player.h"
 
-namespace MusicPlayer {
+namespace Service {
 
 class PlayerService final : public QObject
 {
