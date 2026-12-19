@@ -1,6 +1,6 @@
 #include "helperfunctions.h"
 
-quint64 Helper::castTextDurationToInt(const QString &duration) noexcept
+qint64 Helper::castTextDurationToInt(const QString &duration) noexcept
 {
     QList<QStringView> parts = QStringView(duration).split(':');
     try {
@@ -8,6 +8,17 @@ quint64 Helper::castTextDurationToInt(const QString &duration) noexcept
     } catch (...) {
         return 0;
     }
+}
+
+QString Helper::castDurationToString(qint64 dur) noexcept
+{
+    if (dur <= 0) return "0:00";
+
+    const qint64 sec = dur / 1000;
+    const qint64 m = sec / 60;
+    const qint64 s = sec % 60;
+
+    return QString::number(m) + ":" + (s < 10 ? "0" : "") + QString::number(s);
 }
 
 QJsonObject Helper::parseJsonStr(const QString &jsonText)
