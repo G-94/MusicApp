@@ -2,7 +2,8 @@
 
 -------------------------------------------------------------------------
 
-
+    Player presenter is a layer between qml and player service
+        used to react on user actions in ui
 
 -------------------------------------------------------------------------
 
