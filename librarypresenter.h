@@ -16,6 +16,8 @@
 #include <QObject>
 #include <QQmlEngine>
 
+#include "userdatamanager.h"
+
 namespace Presenters {
 
 class LibraryPresenter final : public QObject
@@ -25,7 +27,7 @@ class LibraryPresenter final : public QObject
 
 
 public:
-    explicit LibraryPresenter(QObject *parent = nullptr);
+    explicit LibraryPresenter(User_Data::UserDataManager* manager, QObject *parent = nullptr);
 
 signals:
 };
