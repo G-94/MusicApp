@@ -23,7 +23,7 @@ namespace Presenters {
 class LibraryPresenter final : public QObject
 {
     Q_OBJECT
-    QML_ELEMENT
+    // QML_ELEMENT
 
 
 public:

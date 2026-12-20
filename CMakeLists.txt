@@ -5,7 +5,22 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Netwo
 
 qt_standard_project_setup()
 
-# --- Основное приложение (список исходников из вашего проекта) ---
+qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
+
+# --- OpenSSL для Android (TLS) ---
+if(ANDROID)
+    include(FetchContent)
+    FetchContent_Declare(
+        android_openssl
+        DOWNLOAD_EXTRACT_TIMESTAMP true
+        URL https://github.com/KDAB/android_openssl/archive/refs/heads/master.zip
+    )
+    FetchContent_MakeAvailable(android_openssl)
+    include(${android_openssl_SOURCE_DIR}/android_openssl.cmake)
+endif()
+
+# --- Основное приложение ---
 qt_add_executable(MusicApp
     WIN32 MACOSX_BUNDLE
     main.cpp
@@ -36,7 +51,7 @@ qt_add_executable(MusicApp
     radioservice.h radioservice.cpp
 )
 
-# URI и имя Main сохранены: engine.loadFromModule("MusicApp", "Main").
+# --- QML-модуль ---
 qt_add_qml_module(MusicApp
     URI MusicApp
     VERSION 1.0
@@ -58,15 +73,35 @@ qt_add_qml_module(MusicApp
         icons/download.svg
         icons/wave.svg
         icons/shuffle.svg
-        SOURCES playerpresenter.h playerpresenter.cpp
-        SOURCES searchpresenter.h searchpresenter.cpp
-        SOURCES librarypresenter.h librarypresenter.cpp
+    SOURCES
+        playerpresenter.h playerpresenter.cpp
+        searchpresenter.h searchpresenter.cpp
+        librarypresenter.h librarypresenter.cpp
 )
 
-# --- BASS: ваши существующие настройки ---
+# --- BASS: платформозависимая линковка ---
 set(BASS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs/bass")
-target_include_directories(MusicApp PRIVATE ${BASS_DIR})
-target_link_libraries(MusicApp PRIVATE ${BASS_DIR}/bass.dll)
+
+target_include_directories(MusicApp PRIVATE ${BASS_DIR}/include)
+
+if(ANDROID)
+    set(BASS_ANDROID_LIBS
+        "${BASS_DIR}/android/arm64-v8a/libbass.so"
+        "${BASS_DIR}/android/armeabi-v7a/libbass.so"
+        "${BASS_DIR}/android/x86/libbass.so"
+        "${BASS_DIR}/android/x86_64/libbass.so"
+    )
+
+    target_link_libraries(MusicApp PRIVATE
+        "${BASS_DIR}/android/${ANDROID_ABI}/libbass.so"
+    )
+
+    set_target_properties(MusicApp PROPERTIES
+        QT_ANDROID_EXTRA_LIBS "${BASS_ANDROID_LIBS}"
+    )
+else()
+    target_link_libraries(MusicApp PRIVATE ${BASS_DIR}/bass.dll)
+endif()
 
 # --- Qt-библиотеки ---
 target_link_libraries(MusicApp
@@ -81,16 +116,23 @@ target_link_libraries(MusicApp
         Qt6::Svg
 )
 
-# --- Копирование DLL BASS в папку сборки ---
-add_custom_command(TARGET MusicApp POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${BASS_DIR}/bass.dll"
-        "$<TARGET_FILE_DIR:MusicApp>/bass.dll"
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${BASS_DIR}/bass_aac.dll"
-        "$<TARGET_FILE_DIR:MusicApp>/bass_aac.dll"
-    COMMENT "Copying BASS DLLs to output directory"
-)
+# --- OpenSSL: добавить библиотеки в APK ---
+if(ANDROID)
+    add_android_openssl_libraries(MusicApp)
+endif()
+
+# --- Копирование BASS DLL (только Windows) ---
+if(WIN32)
+    add_custom_command(TARGET MusicApp POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${BASS_DIR}/bass.dll"
+            "$<TARGET_FILE_DIR:MusicApp>/bass.dll"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${BASS_DIR}/bass_aac.dll"
+            "$<TARGET_FILE_DIR:MusicApp>/bass_aac.dll"
+        COMMENT "Copying BASS DLLs to output directory"
+    )
+endif()
 
 # --- Установка ---
 install(TARGETS MusicApp
