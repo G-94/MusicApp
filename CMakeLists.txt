@@ -77,6 +77,7 @@ qt_add_qml_module(MusicApp
         playerpresenter.h playerpresenter.cpp
         searchpresenter.h searchpresenter.cpp
         librarypresenter.h librarypresenter.cpp
+        SOURCES tracklistpresenter.h tracklistpresenter.cpp
 )
 
 # --- BASS: платформозависимая линковка ---
