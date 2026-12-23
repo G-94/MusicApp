@@ -2,7 +2,8 @@
 
 -------------------------------------------------------------------------
 
-
+    Album tracklist loader is used to be layer to construct tracklist
+        presetner of tracks that was get in service
 
 -------------------------------------------------------------------------
 
