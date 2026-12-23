@@ -185,14 +185,14 @@ void Presenters::SearchPresenter::buildTracklistForCurrentPage()
     const int end = qMin(start + kTracksPerPage, all_tracks_->size());
 
     for (int i = start; i < end; ++i) {
-        const Song::SongItem& s = all_tracks_->at(i);
+        const Song::SongItem& song = all_tracks_->at(i);
 
         QVariantMap ui_item;
-        ui_item["id"] = s.getId();
-        ui_item["title"] = s.getTitle();
-        ui_item["author"] = s.getAuthor();
-        ui_item["duration"] = s.getDuration();
-        ui_item["textDuration"] = s.getTextDuration();
+        ui_item["id"] = song.getId();
+        ui_item["title"] = song.getTitle();
+        ui_item["author"] = song.getAuthor();
+        ui_item["duration"] = song.getDuration();
+        ui_item["textDuration"] = song.getTextDuration();
         tracks_.append(ui_item);
     }
 
