@@ -57,14 +57,14 @@ private:
     QString title_;
     QVariantList tracks_;
     bool loading_ = false;
-    QString error;
+    QString error_;
 
 signals:
 
     void titleChanged();
     void tracksChanged();
     void loadingChanged();
-    void errorChanged();
+    void error();
 };
 
 }
